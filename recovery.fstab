@@ -1,0 +1,12 @@
+/boot emmc /dev/block/by-name/boot flags=display=boot;slotselect;backup;flashimg
+/init_boot emmc /dev/block/by-name/init_boot flags=display=init_boot;slotselect;backup;flashimg
+/vendor_boot emmc /dev/block/by-name/vendor_boot flags=display=vendor_boot;slotselect;backup;flashimg
+/dtbo emmc /dev/block/by-name/dtbo flags=display=dtbo;slotselect;backup;flashimg
+/vbmeta emmc /dev/block/by-name/vbmeta flags=display=vbmeta;slotselect;backup;flashimg
+/metadata ext4 /dev/block/by-name/metadata flags=display=metadata;backup
+/persist emmc /dev/block/by-name/persist flags=display=persist;backup
+/prodnv ext4 /dev/block/by-name/prodnv flags=display=prodnv;backup
+/misc emmc /dev/block/by-name/misc flags=display=misc
+/data f2fs /dev/block/by-name/userdata flags=fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption
+/external_sd auto /dev/block/mmcblk1p1 /dev/block/mmcblk0p1 flags=display=MicroSD;storage;wipeingui;removable;backup=0
+/usb_otg auto /dev/block/sda1 /dev/block/sda flags=display=USB-OTG;storage;wipeingui;removable;backup=0
