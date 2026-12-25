@@ -33,3 +33,4 @@ jobs:
         with:
           name: TWRP-TECNO-KI5m-vendor_boot
           path: ~/twrp/out/target/product/KI5m/vendor_boot.img
+
