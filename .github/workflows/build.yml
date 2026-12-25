@@ -18,7 +18,9 @@ jobs:
       - name: Sync TWRP 12.1
         run: |
           mkdir -p ~/twrp && cd ~/twrp
-          repo init --depth=1 -u https://github.com -b twrp-12.1
+          ORG="minimal-manifest-twrp"
+          REPO="platform_manifest_twrp_aosp.git"
+          repo init --depth=1 -u "https://github.com{ORG}/${REPO}" -b twrp-12.1
           repo sync -j$(nproc) --force-sync --no-clone-bundle --no-tags
       - name: Copy Device Tree
         run: |
