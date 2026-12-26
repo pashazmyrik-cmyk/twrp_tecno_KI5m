@@ -28,7 +28,11 @@ jobs:
           cp -r $GITHUB_WORKSPACE/* ~/twrp/device/tecno/KI5m/
       - name: Build vendor_boot
         run: |
-          cd ~/twrp && source build/envsetup.sh && lunch twrp_KI5m-eng && mka vendorbootimage -j$(nproc)
+          cd ~/twrp
+          export ALLOW_MISSING_DEPENDENCIES=true
+          source build/envsetup.sh
+          lunch twrp_KI5m-eng
+          mka vendorbootimage -j$(nproc)
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
