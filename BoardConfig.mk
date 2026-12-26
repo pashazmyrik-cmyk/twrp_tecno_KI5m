@@ -9,6 +9,7 @@ TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_VARIANT := cortex-a55
 TARGET_BOARD_PLATFORM := ums9230
 AB_OTA_UPDATER := true
+AB_OTA_PARTITIONS += boot init_boot vendor_boot dtbo vbmeta vbmeta_system vbmeta_vendor system system_ext product vendor vendor_dlkm
 BOARD_USES_RECOVERY_AS_BOOT := false
 BOARD_BOOTIMG_HEADER_VERSION := 4
 BOARD_KERNEL_PAGESIZE := 4096
