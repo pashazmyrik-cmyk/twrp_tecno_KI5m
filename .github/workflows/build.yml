@@ -27,13 +27,13 @@ jobs:
           mkdir -p ~/twrp/device/tecno/KI5m
           cp -r $GITHUB_WORKSPACE/* ~/twrp/device/tecno/KI5m/
           touch ~/twrp/device/tecno/KI5m/kernel
-      - name: Build vendor_boot
+      - name: Build Recovery
         run: |
           cd ~/twrp
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_KI5m-eng
-          mka vendorbootimage -j$(nproc)
+          mka recoveryimage -j$(nproc)
           ls -lh ~/twrp/out/target/product/KI5m/*.img
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
