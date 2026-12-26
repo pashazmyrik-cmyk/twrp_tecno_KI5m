@@ -33,10 +33,13 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_KI5m-eng
+          mkdir -p ~/twrp/out/target/product/KI5m/root
           mka recoveryimage -j$(nproc)
-          ls -lh ~/twrp/out/target/product/KI5m/*.img
+          ls -lh ~/twrp/out/target/product/KI5m/*.img ~/twrp/out/target/product/KI5m/ramdisk-recovery* 2>/dev/null || true
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: TWRP-TECNO-KI5m-images
-          path: ~/twrp/out/target/product/KI5m/*.img
+          path: |
+            ~/twrp/out/target/product/KI5m/*.img
+            ~/twrp/out/target/product/KI5m/ramdisk-recovery*
