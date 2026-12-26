@@ -32,9 +32,10 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_KI5m-eng
-          mka vendorbootimage -j$(nproc)
+          mka recoveryimage vendorbootimage -j$(nproc)
+          ls -lh ~/twrp/out/target/product/KI5m/*.img
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TWRP-TECNO-KI5m-vendor_boot
-          path: ~/twrp/out/target/product/KI5m/vendor_boot.img
+          name: TWRP-TECNO-KI5m-images
+          path: ~/twrp/out/target/product/KI5m/*.img
